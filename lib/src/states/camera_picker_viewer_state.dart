@@ -165,6 +165,23 @@ class CameraPickerViewerState extends State<CameraPickerViewer> {
       return;
     }
 
+    if (!pickerConfig.enableSavingToGallery) {
+      final entity = AssetEntity(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        typeInt: 1,
+        width: 0,
+        height: 0,
+        relativePath: previewFile.path,
+      );
+      safeSetState(() {
+        isSavingEntity = false;
+      });
+      if (mounted) {
+        Navigator.of(context).pop(entity);
+      }
+      return;
+    }
+
     AssetEntity? entity;
     try {
       final ps = await PhotoManager.requestPermissionExtend(

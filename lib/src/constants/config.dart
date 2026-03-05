@@ -25,6 +25,7 @@ final class CameraPickerConfig {
     this.enablePinchToZoom = true,
     this.enablePullToZoomInRecord = true,
     this.enableScaledPreview = false,
+    this.enableSavingToGallery = false,
     this.shouldDeletePreviewFile = false,
     this.shouldAutoPreviewVideo = true,
     this.maximumRecordingDuration = const Duration(seconds: 15),
@@ -177,4 +178,9 @@ final class CameraPickerConfig {
   /// the `photo_manager` package.
   /// 使用 `photo_manager` 保存拍摄的文件的权限请求配置。
   final PermissionRequestOption? permissionRequestOption;
+
+  /// 拍摄完成后是否允许保存到相册
+  /// 默认为 true 会请求相册权限 并在权限申请通过后保存到相册
+  /// 若设置为 false 则不会请求相册权限 也不会保存到相册
+  final bool enableSavingToGallery;
 }
